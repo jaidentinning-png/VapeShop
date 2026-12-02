@@ -1,4 +1,4 @@
-import { B as e, X as t, Z as n } from './6IZ2WG9b.js';
+import { J as e, R as t, Y as n } from './V40hQAEr.js';
 import { payload as r } from '../entry/payload.DSmR2FwN.js';
 function i(e) {
 	throw Error(`https://svelte.dev/e/kit/invalid_export`);
@@ -177,66 +177,66 @@ var D = r.version,
 	O = new (class {
 		#e = n({});
 		get data() {
-			return e(this.#e);
+			return t(this.#e);
 		}
-		set data(e) {
-			t(this.#e, e);
+		set data(t) {
+			e(this.#e, t);
 		}
 		#t = n(null);
 		get form() {
-			return e(this.#t);
+			return t(this.#t);
 		}
-		set form(e) {
-			t(this.#t, e);
+		set form(t) {
+			e(this.#t, t);
 		}
 		#n = n(null);
 		get error() {
-			return e(this.#n);
+			return t(this.#n);
 		}
-		set error(e) {
-			t(this.#n, e);
+		set error(t) {
+			e(this.#n, t);
 		}
 		#r = n({});
 		get params() {
-			return e(this.#r);
+			return t(this.#r);
 		}
-		set params(e) {
-			t(this.#r, e);
+		set params(t) {
+			e(this.#r, t);
 		}
 		#i = n({ id: null });
 		get route() {
-			return e(this.#i);
+			return t(this.#i);
 		}
-		set route(e) {
-			t(this.#i, e);
+		set route(t) {
+			e(this.#i, t);
 		}
 		#a = n(null);
 		get shallow() {
-			return e(this.#a);
+			return t(this.#a);
 		}
-		set shallow(e) {
-			t(this.#a, e);
+		set shallow(t) {
+			e(this.#a, t);
 		}
 		#o = n({});
 		get state() {
-			return e(this.#o);
+			return t(this.#o);
 		}
-		set state(e) {
-			t(this.#o, e);
+		set state(t) {
+			e(this.#o, t);
 		}
 		#s = n(-1);
 		get status() {
-			return e(this.#s);
+			return t(this.#s);
 		}
-		set status(e) {
-			t(this.#s, e);
+		set status(t) {
+			e(this.#s, t);
 		}
 		#c = n(new URL(`a:`));
 		get url() {
-			return e(this.#c);
+			return t(this.#c);
 		}
-		set url(e) {
-			t(this.#c, e);
+		set url(t) {
+			e(this.#c, t);
 		}
 	})();
 function k(e) {
@@ -272,8 +272,8 @@ var A = {
 		}
 	},
 	j = n(null);
-function M(e) {
-	t(j, e);
+function M(t) {
+	e(j, t);
 }
 var N = 36e5,
 	P,
@@ -281,12 +281,12 @@ var N = 36e5,
 	I = n(!1),
 	L = {
 		get current() {
-			return e(I);
+			return t(I);
 		},
 		async check() {
 			return (
 				window.clearTimeout(P),
-				e(I)
+				t(I)
 					? Promise.resolve(!0)
 					: (F ??= (async () => {
 							try {
@@ -295,11 +295,11 @@ var N = 36e5,
 								});
 								if (!n.ok) return !1;
 								let r = await n.json();
-								return t(I, e(I) || r.version !== D);
+								return e(I, t(I) || r.version !== D);
 							} catch {
 								return !1;
 							} finally {
-								((F = void 0), e(I) || (P = window.setTimeout(L.check, N)));
+								((F = void 0), t(I) || (P = window.setTimeout(L.check, N)));
 							}
 						})())
 			);

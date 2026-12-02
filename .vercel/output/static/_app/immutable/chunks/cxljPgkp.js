@@ -1,4 +1,4 @@
-import { i as e } from './6IZ2WG9b.js';
+import { i as e } from './V40hQAEr.js';
 var t = [
 		{
 			id: `STLTH Eco Mini`,

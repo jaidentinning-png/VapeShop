@@ -11,16 +11,16 @@ const manifest = (() => {
 		assets: new Set(['assets/bg.jpg', 'assets/logo.png', 'stlth.jpg']),
 		mime_types: { '.jpg': 'image/jpeg', '.png': 'image/png' },
 		client: {
-			start: '_app/immutable/entry/start.Bt2lQ4lN.js',
-			app: '_app/immutable/entry/app.WhLDGRXi.js',
+			start: '_app/immutable/entry/start.mV111IG1.js',
+			app: '_app/immutable/entry/app.CmS-UUyO.js',
 			imports: [
-				'_app/immutable/entry/start.Bt2lQ4lN.js',
+				'_app/immutable/entry/start.mV111IG1.js',
 				'_app/immutable/entry/payload.DSmR2FwN.js',
 				'_app/immutable/chunks/DUTjbZNf.js',
-				'_app/immutable/chunks/CUQs_7iX.js',
-				'_app/immutable/chunks/6IZ2WG9b.js',
-				'_app/immutable/chunks/DS8F9-8K.js',
-				'_app/immutable/entry/app.WhLDGRXi.js'
+				'_app/immutable/chunks/-NCfpe2a.js',
+				'_app/immutable/chunks/V40hQAEr.js',
+				'_app/immutable/chunks/BHbujwxq.js',
+				'_app/immutable/entry/app.CmS-UUyO.js'
 			],
 			stylesheets: [],
 			fonts: [],

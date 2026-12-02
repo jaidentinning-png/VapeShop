@@ -11,7 +11,7 @@ import {
 	t as attr_class,
 	u as unsubscribe_stores
 } from '../../chunks/server.js';
-import '../../chunks/state.js';
+import '../../chunks/index-server.js';
 import { a as products, n as cartOpen, t as cartItems } from '../../chunks/shop.js';
 // src/components/NavItem.svelte
 function NavItem($$renderer, $$props) {
@@ -174,12 +174,6 @@ function CartDrawer($$renderer, $$props) {
 		if ($$store_subs) unsubscribe_stores($$store_subs);
 	});
 }
-// src/components/PageTransition.svelte
-function PageTransition($$renderer, $$props) {
-	$$renderer.push(`<div class="overflow-hidden"><!--[-->`);
-	slot($$renderer, $$props, 'default', {}, null);
-	$$renderer.push(`<!--]--></div>`);
-}
 // src/routes/+layout.svelte
 function _layout($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
@@ -193,16 +187,9 @@ function _layout($$renderer, $$props) {
 			`<div class="relative min-h-screen bg-my-blueberry"><img src="/assets/bg.jpg" class="bg fixed inset-0 h-screen w-full object-cover" alt=""/> <div class="fixed inset-0 z-10 bg-gradient-to-l from-my-blueberry via-transparent via-30% to-my-blueberry"></div> <div class="container mx-auto text-my-white z-20 relative"><p class="border-b border-white/10 py-2 text-center text-xs font-semibold tracking-wide text-white/70">Canada only · Age and provincial/territorial requirements apply</p> `
 		);
 		Navbar($$renderer, {});
-		$$renderer.push(`<!----> <!---->`);
-		PageTransition($$renderer, {
-			children: ($$renderer) => {
-				$$renderer.push(`<div class="z-30 relative"><!--[-->`);
-				slot($$renderer, $$props, 'default', {}, null);
-				$$renderer.push(`<!--]--></div>`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----></div> `);
+		$$renderer.push(`<!----> <div class="z-30 relative"><!--[-->`);
+		slot($$renderer, $$props, 'default', {}, null);
+		$$renderer.push(`<!--]--></div></div> `);
 		CartDrawer($$renderer, {});
 		$$renderer.push(`<!----></div>`);
 	});
