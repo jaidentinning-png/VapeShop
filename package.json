@@ -15,9 +15,11 @@
 	"engines": {
 		"node": "26.x"
 	},
+	"dependencies": {
+		"@sveltejs/kit": "^3.4.1"
+	},
 	"devDependencies": {
 		"@sveltejs/adapter-vercel": "^7.0.5",
-		"@sveltejs/kit": "^3.4.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@tailwindcss/forms": "^0.5.2",
 		"@tailwindcss/typography": "^0.5.3",
