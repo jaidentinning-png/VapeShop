@@ -11,7 +11,7 @@
 <div class="py-6">
 	<div
 		class="absolute inset-0 z-10 bg-gradient-to-b from-my-blueberry via-transparent to-transparent opacity-60 h-48"
-	/>
+	></div>
 	<div class="z-20 relative flex items-center justify-between">
 		<a href="/" class="logo flex items-center gap-3 text-lg" aria-label="Jai's Vape Shop home">
 			<img src="/assets/logo.png" alt="" class="h-10 w-10 object-contain" />

@@ -28,7 +28,7 @@
 <main>
 	<section class="hero-section">
 		<div class="hero-copy">
-			<p class="eyebrow">CANADA ONLY <span /> JAI'S VAPE SHOP</p>
+			<p class="eyebrow">CANADA ONLY <span></span> JAI'S VAPE SHOP</p>
 			<h1>Find your<br /><span>next favorite.</span></h1>
 			<p class="hero-description">
 				Discover everyday devices and accessories, thoughtfully picked for your routine.
@@ -56,9 +56,9 @@
 							<img class="product-image" src={product.image} alt={product.name} loading="lazy" />
 						{:else}
 							<div class="product-object" aria-hidden="true">
-								<span class="object-cap" />
+								<span class="object-cap"></span>
 								<span class="object-mark">JAI'S</span>
-								<span class="object-line" />
+								<span class="object-line"></span>
 							</div>
 						{/if}
 						<span class="art-category">{product.category}</span>
@@ -150,7 +150,9 @@
 		color: #06121a;
 		font-weight: 800;
 		text-decoration: none;
-		transition: transform 150ms ease, background 150ms ease;
+		transition:
+			transform 150ms ease,
+			background 150ms ease;
 	}
 
 	.shop-link:hover {
@@ -214,7 +216,9 @@
 		border: 1px solid rgb(255 255 255 / 9%);
 		border-radius: 0.9rem;
 		background: rgb(9 17 23 / 85%);
-		transition: transform 180ms ease, border-color 180ms ease;
+		transition:
+			transform 180ms ease,
+			border-color 180ms ease;
 	}
 
 	.product-card:hover {
@@ -228,8 +232,8 @@
 		height: 14rem;
 		overflow: hidden;
 		place-items: center;
-		background: radial-gradient(ellipse at 50% 70%, rgb(255 255 255 / 20%), transparent 58%),
-			#183b3a;
+		background:
+			radial-gradient(ellipse at 50% 70%, rgb(255 255 255 / 20%), transparent 58%), #183b3a;
 	}
 
 	.product-image {
@@ -323,7 +327,9 @@
 			rgb(255 255 255 / 15%) 45%,
 			rgb(0 0 0 / 45%)
 		);
-		box-shadow: 0 1rem 2rem rgb(0 0 0 / 35%), inset 0 0 1rem rgb(255 255 255 / 15%);
+		box-shadow:
+			0 1rem 2rem rgb(0 0 0 / 35%),
+			inset 0 0 1rem rgb(255 255 255 / 15%);
 		transform: rotate(7deg);
 	}
 
@@ -402,7 +408,9 @@
 		color: #f5f9f7;
 		font-size: 0.85rem;
 		font-weight: 700;
-		transition: background 150ms ease, border-color 150ms ease;
+		transition:
+			background 150ms ease,
+			border-color 150ms ease;
 	}
 
 	.add-button:hover {
@@ -439,7 +447,9 @@
 		opacity: 0;
 		pointer-events: none;
 		transform: translateY(0.5rem);
-		transition: opacity 150ms ease, transform 150ms ease;
+		transition:
+			opacity 150ms ease,
+			transform 150ms ease;
 	}
 
 	.cart-alert:not(:empty) {

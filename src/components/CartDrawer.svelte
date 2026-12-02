@@ -55,15 +55,15 @@
 		!selectedContact || !contactValue
 			? ''
 			: selectedContact === 'email'
-			? `mailto:${contactValue}?${new URLSearchParams({
-					subject: "Order request - Jai's Vape Shop",
-					body: orderMessage
-			  }).toString()}`
-			: selectedContact === 'phone'
-			? `sms:${contactValue.replace(/[^\d+]/g, '')}?body=${encodeURIComponent(orderMessage)}`
-			: selectedContact === 'snapchat'
-			? `https://www.snapchat.com/add/${encodeURIComponent(contactValue.replace(/^@/, ''))}`
-			: '';
+				? `mailto:${contactValue}?${new URLSearchParams({
+						subject: "Order request - Jai's Vape Shop",
+						body: orderMessage
+					}).toString()}`
+				: selectedContact === 'phone'
+					? `sms:${contactValue.replace(/[^\d+]/g, '')}?body=${encodeURIComponent(orderMessage)}`
+					: selectedContact === 'snapchat'
+						? `https://www.snapchat.com/add/${encodeURIComponent(contactValue.replace(/^@/, ''))}`
+						: '';
 
 	function closeCart() {
 		cartOpen.set(false);
@@ -97,15 +97,16 @@
 
 {#if $cartOpen}
 	<div class="cart-overlay">
-		<button class="backdrop" aria-label="Close shopping cart" on:click={closeCart} />
-		<aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+		<button class="backdrop" aria-label="Close shopping cart" on:click={closeCart}></button>
+		<div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
 			<div class="cart-header">
 				<div>
 					<p class="cart-eyebrow">YOUR BAG</p>
 					<h2 id="cart-title">Shopping cart <span>({itemCount})</span></h2>
 				</div>
-				<button class="close-button" aria-label="Close shopping cart" on:click={closeCart}>×</button
-				>
+				<button class="close-button" aria-label="Close shopping cart" on:click={closeCart}>
+					×
+				</button>
 			</div>
 
 			{#if visibleCartItems.length === 0}
@@ -137,8 +138,10 @@
 							} else {
 								contactStep = false;
 							}
-						}}>{selectedContact ? '← Contact options' : '← Your details'}</button
+						}}
 					>
+						{selectedContact ? '← Contact options' : '← Your details'}
+					</button>
 					{#if selectedContact && selectedContactDetails}
 						<div class="checkout-intro">
 							<p class="cart-eyebrow">ORDER MESSAGE</p>
@@ -164,27 +167,29 @@
 								{selectedContact === 'email'
 									? 'Open email draft'
 									: selectedContact === 'phone'
-									? 'Open text draft'
-									: 'Open Snapchat'}
+										? 'Open text draft'
+										: 'Open Snapchat'}
 							</a>
 						{/if}
 						<label class="message-label">
 							<span>Order message</span>
-							<textarea readonly rows="8" value={orderMessage} />
+							<textarea readonly rows="8" value={orderMessage}></textarea>
 						</label>
 						{#if selectedContact === 'discord' && contactValue}
 							<button
 								class="copy-button"
 								on:click={() => copyToClipboard(contactValue, 'Shop username copied.')}
-								>Copy shop username</button
 							>
+								Copy shop username
+							</button>
 						{/if}
 						<button
 							class="checkout-button"
 							on:click={() =>
 								copyToClipboard(orderMessage, 'Order message copied. Paste it into your message.')}
-							>Copy order message</button
 						>
+							Copy order message
+						</button>
 						<p class="copy-status" role="status" aria-live="polite">
 							{copyStatus || 'The website does not send this message automatically.'}
 						</p>
@@ -224,9 +229,9 @@
 				</div>
 			{:else if checkoutOpen}
 				<form class="checkout-form" on:submit|preventDefault={showContactOptions}>
-					<button type="button" class="back-button" on:click={() => (checkoutOpen = false)}
-						>← Back to cart</button
-					>
+					<button type="button" class="back-button" on:click={() => (checkoutOpen = false)}>
+						← Back to cart
+					</button>
 					<div class="checkout-intro">
 						<p class="cart-eyebrow">ORDER REQUEST</p>
 						<h3>Your contact details</h3>
@@ -325,19 +330,23 @@
 											<button
 												aria-label="Decrease {product.name} quantity"
 												on:click={() => setCartQuantity(item.productId, item.quantity - 1)}
-												>−</button
 											>
+												−
+											</button>
 											<span>{item.quantity}</span>
 											<button
 												aria-label="Increase {product.name} quantity"
 												on:click={() => setCartQuantity(item.productId, item.quantity + 1)}
-												>+</button
 											>
+												+
+											</button>
 										</div>
 										<button
 											class="remove-button"
-											on:click={() => setCartQuantity(item.productId, 0)}>Remove</button
+											on:click={() => setCartQuantity(item.productId, 0)}
 										>
+											Remove
+										</button>
 									</div>
 								</div>
 							</article>
@@ -360,7 +369,7 @@
 					</p>
 				</div>
 			{/if}
-		</aside>
+		</div>
 	</div>
 {/if}
 
@@ -498,7 +507,9 @@
 		background: rgb(255 255 255 / 4%);
 		color: #f5f9f7;
 		text-align: left;
-		transition: border-color 150ms ease, background 150ms ease;
+		transition:
+			border-color 150ms ease,
+			background 150ms ease;
 	}
 
 	.contact-option:hover {
