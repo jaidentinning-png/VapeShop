@@ -4,8 +4,6 @@
 	import Navbar from '$components/Navbar.svelte';
 	import CartDrawer from '$components/CartDrawer.svelte';
 	import { cartItems, restoreCart, saveCart } from '$lib/shop';
-	import { page } from '$app/state';
-	import PageTransition from '../components/PageTransition.svelte';
 
 	onMount(() => {
 		restoreCart();
@@ -31,13 +29,9 @@
 			Canada only · Age and provincial/territorial requirements apply
 		</p>
 		<Navbar />
-		{#key page.route.id}
-			<PageTransition>
-				<div class="z-30 relative">
-					<slot />
-				</div>
-			</PageTransition>
-		{/key}
+		<div class="z-30 relative">
+			<slot />
+		</div>
 	</div>
 	<CartDrawer />
 </div>
